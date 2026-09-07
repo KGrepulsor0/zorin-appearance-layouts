@@ -10,6 +10,7 @@ class UbuntuShell(layout.Layout, Gtk.Box):
     def __init__(self):
         Gtk.Box.__init__(self)
         self.enabled_extensions = [
+            'zorin-tiling-shell@zorinos.com',
             "zorin-appindicator@zorinos.com",
             "zorin-dash@zorinos.com"
         ]

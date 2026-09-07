@@ -9,7 +9,8 @@ class Win11Shell(layout.Layout, Gtk.Box):
 
     def __init__(self):
         Gtk.Box.__init__(self)
-        self.enabled_extensions = ['zorin-menu@zorinos.com', 'zorin-taskbar@zorinos.com']
+        self.enabled_extensions = [
+            'zorin-tiling-shell@zorinos.com','zorin-menu@zorinos.com', 'zorin-taskbar@zorinos.com']
         self.disabled_extensions = ['add-to-desktop@tommimon.github.com', 'apps-menu@gnome-shell-extensions.gcampax.github.com', 'places-menu@gnome-shell-extensions.gcampax.github.com']
         self.settings = [
             ('org.gnome.desktop.wm.preferences', 'button-layout', GLib.Variant('s', 'appmenu:minimize,maximize,close')),

@@ -10,6 +10,7 @@ class CompactShell(layout.Layout, Gtk.Box):
     def __init__(self):
         Gtk.Box.__init__(self)
         self.enabled_extensions = [
+            'zorin-tiling-shell@zorinos.com',
             "zorin-menu@zorinos.com",
             "zorin-taskbar@zorinos.com",
             "zorin-appindicator@zorinos.com"
