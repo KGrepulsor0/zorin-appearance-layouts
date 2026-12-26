@@ -10,7 +10,10 @@ fi
 cd "$(dirname "$(readlink -f "$0")")"
 
 DEST="/usr/lib/python3/dist-packages/zorin_appearance/Layouts"
-DASH_PACKAGE="gnome-shell-extension-zorin-dash"
+REQUIRED_PACKAGES=(
+    gnome-shell-extension-zorin-dash
+    gnome-shell-extension-zorin-hide-activities-move-clock
+)
 
 [ -d "$DEST" ] || { echo "Directory not found: $DEST" >&2; exit 1; }
 ls layouts/*.py >/dev/null 2>&1 || { echo "No files found in layouts/*.py" >&2; exit 1; }
@@ -38,13 +41,18 @@ for file in layouts/*.py; do
 done > "$BACKUP/added.txt"
 touch "$BACKUP/complete"   # only exists if the whole backup succeeded
 
-# ---- 2. Dependency ---------------------------------------------------------
-if is_installed "$DASH_PACKAGE"; then
-    echo "$DASH_PACKAGE is already installed."
+# ---- 2. Dependencies -------------------------------------------------------
+MISSING=()
+for package in "${REQUIRED_PACKAGES[@]}"; do
+    is_installed "$package" || MISSING+=("$package")
+done
+
+if [ "${#MISSING[@]}" -eq 0 ]; then
+    echo "All required extensions are already installed."
 else
-    echo "Installing $DASH_PACKAGE..."
+    echo "Installing: ${MISSING[*]}"
     sudo apt-get update
-    sudo apt-get install --no-remove "$DASH_PACKAGE"
+    sudo apt-get install --no-remove "${MISSING[@]}"
     echo "IMPORTANT: log out and log back in before using the layouts."
 fi
 
