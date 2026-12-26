@@ -1,24 +1,43 @@
-# Zorin Appearance Custom Layouts
+## Compatibility
 
-Adds 7 custom desktop layouts (macOS, Windows 11, Ubuntu, elementary OS, ChromeOS, Compact panel, and Cinnamon) into the native Zorin Appearance switcher.
+Tested on **Zorin OS 18.2 Core**. Other versions have not been tested.
 
-## Quick Install
+## Installation
 
 ```bash
-git clone https://github.com/coolzkavinz/zorin-appearance-layouts.git
+git clone https://github.com/claudiovilarim/zorin-appearance-layouts.git
 cd zorin-appearance-layouts
-chmod +x install.sh
 ./install.sh
 ```
 
-## Included Layouts
-- **macOS-like**: Top system bar with bottom dock.
-- **Windows 11-like**: Centered taskbar icons, app grid, and centered tray.
-- **Ubuntu-like**: Vertical dock on the left with top panel.
-- **elementary OS-like**: Centered dock with top bar.
-- **ChromeOS-like**: Centered taskbar icons on a full-width bottom bar.
-- **Compact Panel**: Centered floating island dock.
-- **Cinnamon-like**: Traditional panel with categorized Mint-style menu.
+Do not run it with `sudo`; you will be asked for your password when needed.
+The script:
+
+- backs up your desktop settings and the original `Layouts` folder;
+- installs `gnome-shell-extension-zorin-dash` if it is missing;
+- copies the layouts into Zorin Appearance.
+
+If `zorin-dash` was just installed, log out and log back in before switching layouts.
+
+## Restoring a backup
+
+Backups are stored in `~/zorin-layouts-backup/`, one folder per installation.
+
+```bash
+ls ~/zorin-layouts-backup/
+./restore.sh ~/zorin-layouts-backup/BACKUP_FOLDER
+```
+
+Confirm with `y`, then log out and log back in. This restores files and settings
+but does not uninstall packages.
+
+> **Warning:** the restore script has not been fully tested yet.
+
+If you have run the installer more than once, later backups already include the
+added layouts. Use the oldest one.
+
 
 ## Disclaimer
-This is an independent community project using standard open-source GNOME Shell and GSettings configurations. It is not affiliated with or endorsed by Zorin Group.
+
+Independent community project, not affiliated with or endorsed by Zorin Group.
+Use at your own risk.
